@@ -517,6 +517,8 @@ h1 .l2{font-size:clamp(30px,9.6vw,49px);letter-spacing:.2em;margin-right:-.2em;
 <script>
 /* Hold the jump to Telegram briefly so the pixel can finish sending the click */
 document.querySelector('.join-btn').addEventListener('click', function (e) {
+  /* Sent from here, so do not also add a Subscribe rule in Meta (it would count twice) */
+  if (window.fbq) fbq('track', 'Subscribe');
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
   var link = this;
