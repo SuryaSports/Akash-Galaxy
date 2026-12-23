@@ -16,12 +16,13 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1513359234193642');
+fbq('set', 'autoConfig', false, '2733653127069738');
+fbq('init', '2733653127069738');
 fbq('track', 'PageView');
 </script>
 <noscript>
 <img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1513359234193642&ev=PageView&noscript=1"/>
+src="https://www.facebook.com/tr?id=2733653127069738&ev=PageView&noscript=1"/>
 </noscript>
 <!-- End Meta Pixel Code -->
 
@@ -512,6 +513,17 @@ h1 .l2{font-size:clamp(30px,9.6vw,49px);letter-spacing:.2em;margin-right:-.2em;
     pass.addEventListener('mouseleave', function(){ pass.style.transform = ''; });
   }
 })();
+</script>
+<script>
+/* Hold the jump to Telegram briefly so the pixel can finish sending the click */
+document.querySelector('.join-btn').addEventListener('click', function (e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  var link = this;
+  link.style.pointerEvents = 'none'; // a double tap must not count twice
+  setTimeout(function () { location.href = link.href; }, 600);
+  setTimeout(function () { link.style.pointerEvents = ''; }, 3000);
+});
 </script>
 </body>
 </html>
