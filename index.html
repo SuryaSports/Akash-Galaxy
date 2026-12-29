@@ -284,6 +284,22 @@ h1 .l2{font-size:clamp(30px,9.6vw,49px);letter-spacing:.2em;margin-right:-.2em;
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
+<!-- MetaTrack: a personal Telegram link for every visitor -->
+<script src="https://meta-track-production.up.railway.app/mt.js" data-channel="jsygrmij" async></script>
+<script>
+// JOIN taps made before the tracker has loaded wait for it (max 3 s), so they also get a personal link.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="t.me/"],a[href*="telegram.me/"],a[href^="tg:"],[data-mt-join]');
+  if (!a || window.MetaTrack || a.hasAttribute('data-mt-ignore') || /(t|telegram)\.me\/\w+bot([/?#]|$)/i.test(a.href || '')) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var href = a.href, t = Date.now();
+  (function wait() {
+    if (window.MetaTrack) return window.MetaTrack.join(href);
+    if (Date.now() - t > 3000) { if (href) location.href = href; return; }
+    setTimeout(wait, 100);
+  })();
+}, true);
+</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true">
@@ -348,7 +364,7 @@ h1 .l2{font-size:clamp(30px,9.6vw,49px);letter-spacing:.2em;margin-right:-.2em;
         <a href="https://t.me/+eokLU7t-vqtmYjE1"
            class="join-btn" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.9 4.3l-3.2 15.1c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.2 13.1 1.3 11.6c-1.1-.3-1.1-1.1.2-1.6L20.6 2.6c.9-.3 1.7.2 1.3 1.7z"/></svg>
-          JOIN TELEGRAM CHANNEL
+          JOIN ON TELEGRAM
         </a>
         <p class="telegram-text">Connect with us on Telegram</p>
       </div>
@@ -513,19 +529,6 @@ h1 .l2{font-size:clamp(30px,9.6vw,49px);letter-spacing:.2em;margin-right:-.2em;
     pass.addEventListener('mouseleave', function(){ pass.style.transform = ''; });
   }
 })();
-</script>
-<script>
-/* Hold the jump to Telegram briefly so the pixel can finish sending the click */
-document.querySelector('.join-btn').addEventListener('click', function (e) {
-  /* Sent from here, so do not also add a Subscribe rule in Meta (it would count twice) */
-  if (window.fbq) fbq('track', 'Subscribe');
-  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  var link = this;
-  link.style.pointerEvents = 'none'; // a double tap must not count twice
-  setTimeout(function () { location.href = link.href; }, 600);
-  setTimeout(function () { link.style.pointerEvents = ''; }, 3000);
-});
 </script>
 </body>
 </html>
